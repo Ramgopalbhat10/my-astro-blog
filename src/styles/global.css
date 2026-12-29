@@ -25,10 +25,6 @@
   --accent-color: oklch(0.45 0.1 160);
   --on-accent: oklch(0.99 0.002 165);
   --lightbox: oklch(0.13 0.008 165);
-  --stage-indigo: oklch(0.56 0.16 277);
-  --stage-plum: oklch(0.5 0.13 330);
-  --stage-green: oklch(0.52 0.1 160);
-  --stage-rust: oklch(0.57 0.14 42);
 }
 
 :root.dark {
@@ -39,21 +35,14 @@
   --line-color: oklch(0.31 0.01 165);
   --accent-color: oklch(0.8 0.13 160);
   --on-accent: oklch(0.2 0.03 160);
-  --stage-indigo: oklch(0.42 0.13 277);
-  --stage-plum: oklch(0.38 0.1 330);
-  --stage-green: oklch(0.4 0.08 160);
-  --stage-rust: oklch(0.44 0.11 42);
 }
 
 @theme inline {
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   --color-ink: var(--ink-color);
   --color-line: var(--line-color);
   --color-accent: var(--accent-color);
-}
-
-@theme {
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -62,7 +51,7 @@
   }
 
   body {
-    @apply flex min-h-dvh flex-col font-sans antialiased;
+    @apply flex min-h-dvh flex-col font-sans leading-relaxed antialiased;
     background: var(--page);
     color: var(--body-color);
   }
@@ -91,11 +80,6 @@
 }
 
 @layer components {
-  .site-header {
-    @apply sticky top-0 z-10 border-b border-line;
-    background: var(--page);
-  }
-
   .skip-link {
     @apply fixed top-2 left-2 z-20 -translate-y-20 px-4 py-2;
     background: var(--accent-color);
@@ -106,34 +90,22 @@
     }
   }
 
-  .display {
-    @apply font-semibold text-ink;
-    font-size: clamp(2.6rem, 7.5vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
-
-  .display-sm {
-    @apply font-semibold text-ink;
-    font-size: clamp(2.5rem, 6vw, 4.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-
-  .title-xl {
-    @apply font-semibold text-ink;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-  }
-
-  .title-lg {
-    @apply text-2xl font-semibold text-ink sm:text-3xl;
+  .page-title {
+    @apply text-3xl font-semibold text-ink;
     letter-spacing: -0.02em;
   }
 
+  .section-title {
+    @apply text-xl font-semibold text-ink;
+    letter-spacing: -0.01em;
+  }
+
   .section-head {
-    @apply flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3;
+    @apply flex items-baseline justify-between gap-6;
+  }
+
+  .meta {
+    @apply font-mono text-[0.8125rem];
   }
 
   .nav-link {
@@ -145,13 +117,7 @@
   }
 
   .text-link {
-    @apply font-semibold text-accent underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2;
-  }
-
-  .button {
-    @apply rounded-md px-5 py-3 font-semibold transition-opacity duration-200 hover:opacity-85;
-    background: var(--accent-color);
-    color: var(--on-accent);
+    @apply text-accent underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2;
   }
 
   .theme-button {
@@ -164,11 +130,9 @@
   }
 
   .copy {
-    @apply max-w-[68ch] leading-relaxed;
-
     h2 {
-      @apply mt-12 mb-4 text-2xl font-semibold text-ink first:mt-0;
-      letter-spacing: -0.02em;
+      @apply mt-10 mb-3 text-xl font-semibold text-ink first:mt-0;
+      letter-spacing: -0.01em;
     }
 
     p + p {
@@ -176,7 +140,7 @@
     }
 
     ul {
-      @apply list-disc space-y-3 pl-5;
+      @apply list-disc space-y-2.5 pl-5;
     }
 
     li::marker {
@@ -188,38 +152,30 @@
     }
   }
 
-  .stage {
-    @apply overflow-hidden rounded-xl p-4 sm:p-8 lg:p-14 lg:pb-10;
-  }
-
-  .stage-indigo { background: var(--stage-indigo); }
-  .stage-plum { background: var(--stage-plum); }
-  .stage-green { background: var(--stage-green); }
-  .stage-rust { background: var(--stage-rust); }
-
   .shot {
-    @apply block overflow-hidden rounded-md sm:rounded-lg;
+    @apply relative block overflow-hidden rounded-md border border-line;
     cursor: zoom-in;
-    box-shadow: 0 2px 8px oklch(0.1 0.02 165 / 0.35);
-    transition: transform 0.45s var(--ease-out-expo);
+
+    &[hidden] {
+      display: none;
+    }
 
     img {
-      @apply block h-auto w-full;
+      @apply block h-auto w-full transition-opacity duration-200;
     }
 
-    &:hover {
-      transform: translateY(-4px);
-    }
-
-    &:focus-visible {
-      outline-color: white;
-      border-radius: 8px;
+    &:hover img {
+      @apply opacity-80;
     }
   }
 
-  .filmstrip {
-    @apply -mx-4 mt-4 grid auto-cols-[38%] grid-flow-col gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-5 sm:auto-cols-fr sm:gap-5 sm:overflow-visible sm:p-0;
-    scrollbar-width: none;
+  .shot-more {
+    @apply absolute right-1.5 bottom-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-xs text-white;
+  }
+
+  .thumbs {
+    @apply grid gap-2 sm:gap-3;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
 
     .shot {
       aspect-ratio: 16 / 10;
@@ -230,24 +186,8 @@
     }
   }
 
-  .phones {
-    @apply -mx-4 flex snap-x gap-4 overflow-x-auto px-4 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0;
-    scrollbar-width: none;
-
-    .shot {
-      @apply w-[44%] shrink-0 snap-center sm:w-[30%] lg:w-auto;
-    }
-
-    @media (min-width: 64rem) {
-      .shot:nth-child(even) {
-        margin-top: 2.5rem;
-        margin-bottom: -2.5rem;
-      }
-    }
-  }
-
-  .stage:has(.phones) {
-    @apply lg:pb-24;
+  .thumbs-phone .shot {
+    aspect-ratio: 9 / 16;
   }
 
   .lightbox {
@@ -357,20 +297,6 @@
   background: var(--lightbox);
 }
 
-.intro > * {
-  animation: rise 0.7s var(--ease-out-expo) backwards;
-}
-
-.intro > :nth-child(2) { animation-delay: 70ms; }
-.intro > :nth-child(3) { animation-delay: 140ms; }
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
 @keyframes lightbox-in {
   from {
     opacity: 0;
@@ -378,16 +304,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro > *,
   .lightbox[open] {
     animation: none;
   }
 
-  .shot {
+  .shot img {
     transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 }

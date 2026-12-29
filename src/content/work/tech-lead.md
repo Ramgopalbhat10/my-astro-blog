@@ -1,7 +1,7 @@
 ---
 company: "Carelon Global Solutions"
 role: "Tech Lead"
-summary: "I lead the design and delivery of enterprise search and an internal AI agent platform, and stay hands-on in both."
+summary: "I designed and built enterprise search across approximately 1,500 indexed sites, and Agentspace, a platform where people create and run their own AI agents."
 dateStart: "2025-04-01"
 dateEnd: "Present"
 ---

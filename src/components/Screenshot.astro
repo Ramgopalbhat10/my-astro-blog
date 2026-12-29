@@ -9,17 +9,19 @@ interface Props {
   group: string;
   sizes: string;
   eager?: boolean;
-  class?: string;
+  more?: number;
+  hidden?: boolean;
 }
 
-const { src, alt, caption, group, sizes, eager = false, class: className } = Astro.props;
+const { src, alt, caption, group, sizes, eager = false, more = 0, hidden = false } = Astro.props;
 const full = await getImage({ src, format: "webp", width: src.width, quality: 88 });
 const widths = [320, 640, 960, 1440, 2200].filter(width => width < src.width).concat(src.width);
 ---
 
 <a
   href={full.src}
-  class:list={["shot", className]}
+  class="shot"
+  hidden={hidden}
   data-lightbox={group}
   data-caption={caption}
   data-width={src.width}
@@ -36,4 +38,5 @@ const widths = [320, 640, 960, 1440, 2200].filter(width => width < src.width).co
     loading={eager ? "eager" : "lazy"}
     fetchpriority={eager ? "high" : "auto"}
   />
+  {more > 0 && <span class="shot-more" aria-hidden="true">+{more}</span>}
 </a>

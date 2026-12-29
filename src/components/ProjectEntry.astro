@@ -6,26 +6,18 @@ import ProjectPreview from "@components/ProjectPreview.astro";
 interface Props {
   project: CollectionEntry<"projects">;
   heading?: "h2" | "h3";
-  eager?: boolean;
 }
 
-const { project, heading: Heading = "h2", eager } = Astro.props;
+const { project, heading: Heading = "h2" } = Astro.props;
 const { title, description, stack } = project.data;
 ---
 
 <article>
-  <div class="grid gap-x-12 gap-y-4 md:grid-cols-[1fr_1.4fr]">
-    <Heading class="title-lg"><a href={`/projects/${project.id}`} class="hover:text-accent">{title}</a></Heading>
-    <div>
-      <p class="max-w-[60ch] text-lg text-ink">{description}</p>
-      <p class="mt-2 text-sm">{stack.join(", ")}</p>
-      <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-        <a href={`/projects/${project.id}`} class="text-link" aria-label={`Read the ${title} case study`}>Case study</a>
-        <ProjectLinks project={project} />
-      </div>
-    </div>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <Heading class="font-semibold text-ink"><a href={`/projects/${project.id}`} class="text-link">{title}</a></Heading>
+    <div class="flex gap-4 text-sm"><ProjectLinks project={project} /></div>
   </div>
-  <div class="mt-8">
-    <ProjectPreview project={project} eager={eager} />
-  </div>
+  <p class="mt-1.5">{description}</p>
+  <p class="meta mt-1.5">{stack.join(" · ")}</p>
+  <div class="mt-4"><ProjectPreview project={project} /></div>
 </article>

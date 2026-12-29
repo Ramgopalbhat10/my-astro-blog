@@ -1,12 +1,11 @@
 ---
 title: "Anton"
-description: "A self-hosted coding agent. Describe an outcome, and it works on its own branch in a sandbox, then opens a pull request."
+description: "My self-hosted coding agent. It takes a task, works on its own branch in a sandbox, and opens a pull request."
 date: "Sep 30 2026"
 order: 1
 repoURL: "https://github.com/Ramgopalbhat10/anton-v2"
 platform: "Web, self-hosted"
 stack: ["TypeScript", "React", "Flue", "SQLite", "Modal", "Docker"]
-stage: "indigo"
 screenshots:
   - src: "./screenshots/board.webp"
     alt: "Anton project board with threads in To do, Needs you, Working, Ready for review and Done, next to the coordinator chat"
@@ -25,11 +24,11 @@ screenshots:
     caption: "Each task keeps its changes, terminal, files and browser beside the conversation."
 ---
 
-## The problem
+## Why it exists
 
 A coding agent is only useful if you can leave it alone. That means giving it a real machine to work on, keeping credentials away from that machine, and knowing when it needs a decision from you.
 
-## Design decisions
+## Engineering decisions
 
 - **Credentials stay off the machine.** The agent can run anything in its sandbox, so git credentials never reach it. Pushes go through the git host's API instead.
 - **Reading is free.** Viewing or reading a task never starts a sandbox. The agent reads from a repository snapshot until its first command or change, because sandboxes cost money and time.

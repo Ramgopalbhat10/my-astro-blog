@@ -1,7 +1,7 @@
 ---
 company: "Carelon Global Solutions"
 role: "Senior Software Engineer"
-summary: "I built the indexing and retrieval foundations of enterprise search, and moved it from keyword matching to hybrid retrieval."
+summary: "I moved enterprise search from keyword matching to hybrid retrieval, cut search API latency by 30–40% and halved indexing time."
 dateStart: "2021-08-01"
 dateEnd: "2025-03-01"
 ---

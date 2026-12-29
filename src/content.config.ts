@@ -34,7 +34,6 @@ const projects = defineCollection({
     repoURL: z.string().optional(),
     platform: z.string().optional(),
     stack: z.array(z.string()).default([]),
-    stage: z.enum(["indigo", "plum", "green", "rust"]).default("indigo"),
     device: z.enum(["desktop", "phone"]).default("desktop"),
     screenshots: z.array(z.object({
       src: image(),

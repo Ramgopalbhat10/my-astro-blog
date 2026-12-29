@@ -1,12 +1,11 @@
 ---
 title: "Anton for Android"
-description: "A native Android client for Anton, for answering questions, approving plans and following work away from the desk."
+description: "A small native client for Anton, so I can answer its questions and approve plans from my phone."
 date: "Oct 30 2026"
 order: 2
 repoURL: "https://github.com/Ramgopalbhat10/anton-mobile"
 platform: "Android"
 stack: ["Kotlin", "Jetpack Compose", "Server-sent events"]
-stage: "plum"
 device: "phone"
 screenshots:
   - src: "./screenshots/tasks.webp"
@@ -26,11 +25,11 @@ screenshots:
     caption: "Diffs are readable without leaving the app."
 ---
 
-## The problem
+## Why it exists
 
 Agents finish, stall and ask questions while you are somewhere else. The phone app covers those moments, and leaves the terminal and the editor to the web.
 
-## Design decisions
+## Engineering decisions
 
 - **Small by design.** The interface is built directly in Jetpack Compose with no UI library. The release APK is about 1.65 MB.
 - **One request per screen.** The server exposes a mobile API that returns trimmed lists and a whole task in one call.

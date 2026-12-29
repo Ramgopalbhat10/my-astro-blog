@@ -1,19 +1,15 @@
 ---
 import Container from "@components/Container.astro";
-import { SITE, SOCIALS } from "@consts";
+import { SITE } from "@consts";
 
 const themes = ["light", "dark", "system"];
 ---
 
-<footer class="mt-24 border-t border-line py-8 text-sm sm:mt-32">
+<footer class="mt-20 py-8 text-sm">
   <Container>
-    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
-      <p>&copy; {new Date().getFullYear()} {SITE.NAME}, Bengaluru</p>
-      <ul class="flex gap-5">
-        {SOCIALS.map(social => (
-          <li><a class="nav-link" href={social.HREF} target="_blank" rel="noopener">{social.NAME}</a></li>
-        ))}
-      </ul>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+      <p>&copy; {new Date().getFullYear()} {SITE.NAME}</p>
+      <a class="nav-link" href="https://github.com/Ramgopalbhat10/my-astro-blog" target="_blank" rel="noopener">Source</a>
       <div role="group" aria-label="Theme" class="flex gap-1">
         {themes.map(theme => (
           <button type="button" class="theme-button" data-theme-choice={theme} aria-pressed="false">{theme}</button>

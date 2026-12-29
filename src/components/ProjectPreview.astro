@@ -4,34 +4,33 @@ import Screenshot from "@components/Screenshot.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
-  eager?: boolean;
+  lead?: boolean;
 }
 
-const { project, eager = false } = Astro.props;
-const { title, stage, device, screenshots } = project.data;
+const VISIBLE_THUMBNAILS = 3;
+
+const { project, lead = false } = Astro.props;
+const { title, device, screenshots } = project.data;
 const phone = device === "phone";
-const [lead, ...rest] = screenshots;
+const large = lead && !phone;
+const thumbnails = large ? screenshots.slice(1) : screenshots;
+const visible = large || phone ? thumbnails.length : VISIBLE_THUMBNAILS;
+const hiddenCount = Math.max(0, thumbnails.length - visible);
 ---
 
-{lead && (
-  <div class:list={["stage", `stage-${stage}`]} role="group" aria-label={`${title} screenshots`}>
-    {phone ? (
-      <div class="phones">
-        {screenshots.map(shot => (
-          <Screenshot {...shot} group={project.id} eager={eager} sizes="(min-width: 1024px) 200px, 45vw" />
-        ))}
-      </div>
-    ) : (
-      <>
-        <Screenshot {...lead} group={project.id} eager={eager} class="shot-lead" sizes="(min-width: 1152px) 1000px, 90vw" />
-        {rest.length > 0 && (
-          <div class="filmstrip">
-            {rest.map(shot => (
-              <Screenshot {...shot} group={project.id} sizes="(min-width: 1024px) 320px, 45vw" />
-            ))}
-          </div>
-        )}
-      </>
-    )}
+{screenshots.length > 0 && (
+  <div role="group" aria-label={`${title} screenshots`}>
+    {large && <Screenshot {...screenshots[0]} group={project.id} eager sizes="(min-width: 720px) 680px, 92vw" />}
+    <div class:list={["thumbs", { "thumbs-phone": phone, "mt-3": large }]} style={`--count: ${Math.min(visible, thumbnails.length)}`}>
+      {thumbnails.map((shot, i) => (
+        <Screenshot
+          {...shot}
+          group={project.id}
+          sizes={phone ? "130px" : "(min-width: 720px) 220px, 30vw"}
+          more={i === visible - 1 ? hiddenCount : 0}
+          hidden={i >= visible}
+        />
+      ))}
+    </div>
   </div>
 )}

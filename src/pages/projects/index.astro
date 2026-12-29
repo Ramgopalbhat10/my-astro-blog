@@ -10,12 +10,12 @@ const projects = await getProjects();
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
   <Container>
-    <div class="intro pt-14 sm:pt-20">
-      <h1 class="display-sm">Projects</h1>
-      <p class="mt-6 max-w-[60ch] text-xl leading-relaxed text-ink">I build these to use every day, and to test ideas about agents, caching and interface design on real workloads. Screenshots show sample data.</p>
+    <div class="pt-12 sm:pt-16">
+      <h1 class="page-title">Projects</h1>
+      <p class="mt-4 text-ink">I build these for my own use, and to try out ideas about agents, caching and interfaces. Each page covers the decisions behind it. Screenshots show sample data.</p>
     </div>
-    <div class="mt-20 space-y-24 sm:space-y-32">
-      {projects.map((project, i) => <ProjectEntry project={project} eager={i === 0} />)}
+    <div class="mt-12 space-y-12">
+      {projects.map(project => <ProjectEntry project={project} />)}
     </div>
   </Container>
 </PageLayout>

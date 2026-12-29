@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import { dateRange } from "@lib/utils";
+import WorkSummary from "@components/WorkSummary.astro";
 import { WORK } from "@consts";
 
 const collection = (await getCollection("work"))
@@ -25,44 +25,37 @@ const toolkit = [
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
-    <div class="intro pt-14 sm:pt-20">
-      <h1 class="display-sm">Work</h1>
-      <p class="mt-6 max-w-[60ch] text-xl leading-relaxed text-ink">
-        I've worked on backend systems since 2017 and on enterprise search and applied AI since 2021. I design the system, build it, measure it, and help the team around it move faster.
+    <div class="pt-12 sm:pt-16">
+      <h1 class="page-title">Work</h1>
+      <p class="mt-4 text-ink">
+        I started on backend services in 2017 and have worked on enterprise search since 2021. My role has grown from building parts of the system to designing it, measuring it and helping the engineers around it.
       </p>
     </div>
 
-    <ol class="mt-16 border-t border-line">
+    <ol class="mt-12 space-y-12">
       {work.map(entry => (
-        <li class="grid gap-x-12 gap-y-6 border-b border-line py-12 md:grid-cols-[1fr_2.4fr]">
-          <div class="md:sticky md:top-24 md:self-start">
-            <h2 class="text-xl font-semibold text-ink">{entry.data.role}</h2>
-            <p class="mt-1">{entry.data.company}</p>
-            <p class="mt-1 text-sm tabular-nums">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</p>
-          </div>
-          <div>
-            <p class="max-w-[56ch] text-xl leading-relaxed text-ink">{entry.data.summary}</p>
-            <div class="copy mt-6"><entry.Content /></div>
-          </div>
+        <li>
+          <WorkSummary {...entry.data} />
+          <div class="copy mt-4"><entry.Content /></div>
         </li>
       ))}
     </ol>
 
-    <section aria-labelledby="toolkit" class="mt-20 grid gap-x-12 gap-y-8 md:grid-cols-[1fr_2.4fr]">
-      <h2 id="toolkit" class="title-lg">Toolkit</h2>
-      <dl class="grid gap-8 sm:grid-cols-2">
+    <section aria-labelledby="toolkit" class="mt-16">
+      <h2 id="toolkit" class="section-title">Toolkit</h2>
+      <dl class="mt-5 space-y-3">
         {toolkit.map(([name, items]) => (
-          <div>
+          <div class="gap-6 sm:grid sm:grid-cols-[10rem_1fr]">
             <dt class="font-semibold text-ink">{name}</dt>
-            <dd class="mt-1 leading-relaxed">{items}</dd>
+            <dd>{items}</dd>
           </div>
         ))}
       </dl>
     </section>
 
-    <section aria-labelledby="education" class="mt-20 grid gap-x-12 gap-y-4 md:grid-cols-[1fr_2.4fr]">
-      <h2 id="education" class="title-lg">Education</h2>
-      <p><span class="font-semibold text-ink">B.Tech in Computer Science</span><br />JNTUA College of Engineering, 2013–2017</p>
+    <section aria-labelledby="education" class="mt-16">
+      <h2 id="education" class="section-title">Education</h2>
+      <p class="mt-5"><span class="font-semibold text-ink">B.Tech in Computer Science</span>, JNTUA College of Engineering, 2013–2017</p>
     </section>
   </Container>
 </PageLayout>

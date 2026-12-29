@@ -1,13 +1,12 @@
 ---
 title: "Chat"
-description: "A personal AI chat app built to open instantly, with streaming replies, web search and file attachments."
+description: "My personal AI chat app, with streaming replies, web search, file attachments and local-first history."
 date: "Dec 17 2025"
 order: 3
 demoURL: "https://chat.mrgb.in"
 repoURL: "https://github.com/Ramgopalbhat10/mrgb-chat"
 platform: "Web"
 stack: ["TypeScript", "TanStack Start", "Vercel AI SDK", "Turso", "Redis"]
-stage: "green"
 screenshots:
   - src: "./screenshots/diagram.webp"
     alt: "Chat conversation about hybrid search with a rendered flow diagram and a comparison table"
@@ -20,11 +19,11 @@ screenshots:
     caption: "A new chat starts with files, model choice and web search in reach."
 ---
 
-## The problem
+## Why it exists
 
 I wanted one chat app where I choose the model, own the history, and never wait for a conversation list to load.
 
-## Design decisions
+## Engineering decisions
 
 - **Local first, then the network.** Conversations are kept in the browser's IndexedDB. Redis holds previews on the server, and Turso is the durable store.
 - **Changes show immediately.** Renaming, starring and deleting update the interface before the server confirms.

@@ -8,7 +8,7 @@ export const SITE: Site = {
 };
 
 export const HOME: Metadata = {
-  TITLE: "Tech Lead, Enterprise Search and AI Agent Platforms",
+  TITLE: "Tech Lead, Applied AI and Enterprise Search",
   DESCRIPTION: "Ram Gopal M is a hands-on Tech Lead in Bengaluru who designs and builds enterprise search, retrieval-augmented generation systems and AI agent platforms.",
 };
 
@@ -19,7 +19,7 @@ export const WORK: Metadata = {
 
 export const PROJECTS: Metadata = {
   TITLE: "Projects",
-  DESCRIPTION: "Case studies and screenshots of the software Ram Gopal M designs and runs: Anton, Anton for Android, Chat and Notes.",
+  DESCRIPTION: "Things Ram Gopal M builds outside work: Anton, Anton for Android, Chat and Notes.",
 };
 
 export const SOCIALS: Socials = [
