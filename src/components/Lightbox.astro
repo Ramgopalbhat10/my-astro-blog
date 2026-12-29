@@ -1,27 +1,28 @@
 <dialog id="lightbox" class="lightbox" aria-label="Screenshots">
-  <div class="lightbox-bar">
-    <p class="lightbox-count" data-count></p>
-    <div class="flex gap-1">
-      <button type="button" class="lightbox-button" data-zoom aria-pressed="false">Actual size</button>
-      <button type="button" class="lightbox-button" data-close>Close</button>
-    </div>
-  </div>
   <div class="lightbox-view" data-view>
     <img data-image alt="" />
   </div>
-  <button type="button" class="lightbox-arrow left-3" data-step="-1" aria-label="Previous screenshot">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-  </button>
-  <button type="button" class="lightbox-arrow right-3" data-step="1" aria-label="Next screenshot">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-  </button>
   <div class="lightbox-foot">
     <p data-caption aria-live="polite"></p>
-    <div class="lightbox-thumbs" data-thumbs></div>
+    <div class="lightbox-toolbar" role="toolbar" aria-label="Screenshot controls">
+      <button type="button" data-step="-1" aria-label="Previous screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <span class="lightbox-count" data-count></span>
+      <button type="button" data-step="1" aria-label="Next screenshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+      <span class="lightbox-divider"></span>
+      <button type="button" data-zoom aria-label="Actual size" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"></path></svg>
+      </button>
+      <button type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
   </div>
 </dialog>
 
 <script>
-  import { setupLightbox } from "@lib/lightbox";
-  document.addEventListener("astro:page-load", setupLightbox);
+  import "@lib/lightbox";
 </script>
