@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { title, demoURL, repoURL } = Astro.props.project.data;
+---
+
+{demoURL && <a href={demoURL} class="nav-link" target="_blank" rel="noopener" aria-label={`Open ${title}`}>live</a>}
+{repoURL && <a href={repoURL} class="nav-link" target="_blank" rel="noopener" aria-label={`${title} source on GitHub`}>source</a>}

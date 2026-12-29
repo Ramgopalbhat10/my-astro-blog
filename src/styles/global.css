@@ -1,83 +1,324 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-serif: "Lora", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+@font-face {
+  font-family: "Mona Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/MonaSans-Regular.woff2") format("woff2");
 }
 
-html {
-  overflow-y: scroll;
+@font-face {
+  font-family: "Mona Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/MonaSans-SemiBold.woff2") format("woff2");
+}
+
+:root {
   color-scheme: light;
+  --page: oklch(0.99 0.002 165);
+  --ink-color: oklch(0.22 0.018 165);
+  --body-color: oklch(0.43 0.015 165);
+  --line-color: oklch(0.88 0.008 165);
+  --accent-color: oklch(0.45 0.1 160);
+  --on-accent: oklch(0.99 0.002 165);
+  --shot-edge: oklch(0.45 0.01 165);
+  --lightbox: oklch(0.13 0.008 165);
 }
 
-html.dark {
+:root.dark {
   color-scheme: dark;
+  --page: oklch(0.17 0.008 165);
+  --ink-color: oklch(0.96 0.004 165);
+  --body-color: oklch(0.76 0.01 165);
+  --line-color: oklch(0.31 0.01 165);
+  --accent-color: oklch(0.8 0.13 160);
+  --on-accent: oklch(0.2 0.03 160);
 }
 
-html,
-body {
-  @apply size-full;
+@theme inline {
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+  --color-ink: var(--ink-color);
+  --color-line: var(--line-color);
+  --color-accent: var(--accent-color);
 }
 
-body {
-  @apply font-sans antialiased;
-  @apply flex flex-col;
-  @apply bg-neutral-100 dark:bg-neutral-900;
-  @apply text-black/50 dark:text-white/75;
-}
-
-header {
-  @apply fixed top-0 left-0 right-0 z-50 py-5;
-  @apply bg-neutral-100/75 dark:bg-neutral-900/25;
-  @apply backdrop-blur-sm saturate-200;
-}
-
-main {
-  @apply flex-1 py-32;
-}
-
-footer {
-  @apply py-5 text-sm;
-}
-
-article {
-  @apply max-w-full prose dark:prose-invert prose-img:mx-auto prose-img:my-auto;
-  @apply prose-headings:font-semibold prose-p:font-serif;
-  @apply prose-headings:text-black prose-headings:dark:text-white;
-}
-
-@layer utilities {
-  article a {
-    @apply font-sans text-current underline underline-offset-2;
-    @apply decoration-black/15 dark:decoration-white/30;
-    @apply transition-colors duration-300 ease-in-out;
+@layer base {
+  html {
+    scrollbar-gutter: stable;
   }
-  article a:hover {
-    @apply text-black dark:text-white;
-    @apply decoration-black/25 dark:decoration-white/50;
+
+  body {
+    @apply flex min-h-dvh flex-col font-sans leading-relaxed antialiased;
+    background: var(--page);
+    color: var(--body-color);
+  }
+
+  main {
+    @apply flex-1;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, dd, li {
+    text-wrap: pretty;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-.animate {
-  @apply opacity-0 translate-y-3;
-  @apply transition-all duration-700 ease-out;
+@layer components {
+  .skip-link {
+    @apply fixed top-2 left-2 z-20 -translate-y-20 px-4 py-2;
+    background: var(--accent-color);
+    color: var(--on-accent);
+
+    &:focus {
+      @apply translate-y-0;
+    }
+  }
+
+  .page-title {
+    @apply text-3xl font-semibold text-ink;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-ink;
+    letter-spacing: -0.01em;
+  }
+
+  .section-head {
+    @apply flex items-baseline justify-between gap-6;
+  }
+
+  .meta {
+    @apply font-mono text-[0.8125rem];
+  }
+
+  .nav-link {
+    @apply py-1 transition-colors duration-200 hover:text-ink;
+
+    &[aria-current] {
+      @apply font-semibold text-ink;
+    }
+  }
+
+  .text-link {
+    @apply text-accent underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2;
+  }
+
+  .theme-button {
+    @apply rounded px-2.5 py-1.5 capitalize transition-colors duration-200 hover:text-ink;
+
+    &[aria-pressed="true"] {
+      @apply font-semibold text-ink;
+      background: var(--line-color);
+    }
+  }
+
+  .copy {
+    h2 {
+      @apply mt-10 mb-3 text-xl font-semibold text-ink first:mt-0;
+      letter-spacing: -0.01em;
+    }
+
+    p + p {
+      @apply mt-4;
+    }
+
+    ul {
+      @apply list-disc space-y-2.5 pl-5;
+    }
+
+    li::marker {
+      color: var(--accent-color);
+    }
+
+    strong {
+      @apply font-semibold text-ink;
+    }
+  }
+
+  .stack {
+    --shot-width: 7.5rem;
+    --shot-ratio: 16 / 10;
+    --spread: 0.5rem;
+    --tilt: 2.5deg;
+    width: calc(var(--shot-width) + var(--spread) * 3);
+  }
+
+  .stack-phone {
+    --shot-width: 3.75rem;
+    --shot-ratio: 9 / 16;
+    --spread: 1.125rem;
+    --tilt: 4deg;
+  }
+
+  .stack-pile {
+    @apply relative;
+    width: var(--shot-width);
+    aspect-ratio: var(--shot-ratio);
+    margin-top: 0.75rem;
+
+    &:hover,
+    &:focus-within {
+      --fan: 1.35;
+    }
+  }
+
+  .shot {
+    @apply absolute inset-0 overflow-hidden rounded border;
+    z-index: calc(3 - var(--layer));
+    border-color: var(--shot-edge);
+    cursor: zoom-in;
+    transform-origin: bottom left;
+    transform:
+      translate(calc(var(--layer) * var(--spread) * var(--fan, 1)), calc(var(--layer) * -0.25rem))
+      rotate(calc(var(--layer) * var(--tilt) * var(--fan, 1)));
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &[hidden] {
+      display: none;
+    }
+
+    img {
+      @apply block size-full object-cover object-top;
+    }
+  }
+
+  .lightbox {
+    @apply m-0 h-dvh max-h-none w-screen max-w-none grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] text-white;
+    background: var(--lightbox);
+
+    &[open] {
+      @apply grid;
+      animation: lightbox-in 0.25s ease-out;
+    }
+
+    &::backdrop {
+      background: transparent;
+    }
+
+    :focus-visible {
+      outline-color: white;
+    }
+  }
+
+  .lightbox-bar {
+    @apply z-1 flex items-center justify-between py-3 pr-3 pl-5 text-sm;
+  }
+
+  .lightbox-count {
+    @apply tabular-nums;
+  }
+
+  .lightbox-button {
+    @apply rounded px-3 py-2 font-semibold hover:bg-white/15;
+
+    &[aria-pressed="true"] {
+      @apply bg-white/20;
+    }
+  }
+
+  .lightbox-view {
+    @apply flex items-center justify-center overflow-hidden px-3 sm:px-20;
+    container-type: size;
+
+    img {
+      width: min(100cqw, 100cqh * var(--ratio, 1.6), var(--natural, 100%));
+      height: auto;
+      max-width: none;
+      flex-shrink: 0;
+      transform-origin: 0 0;
+      border-radius: 8px;
+      background-size: 100% 100%;
+      cursor: zoom-in;
+    }
+
+    &.zoomed {
+      @apply overflow-auto px-0;
+      justify-content: safe center;
+      align-items: safe center;
+      overscroll-behavior: contain;
+
+      img {
+        width: var(--natural);
+        cursor: zoom-out;
+      }
+    }
+  }
+
+  .lightbox-arrow {
+    @apply absolute top-1/2 hidden size-12 -translate-y-1/2 place-items-center rounded-full bg-black/60 hover:bg-white/20 sm:grid;
+
+    &[hidden] {
+      display: none;
+    }
+
+    svg {
+      @apply size-6 fill-none stroke-current stroke-2;
+    }
+  }
+
+  .lightbox-foot {
+    @apply flex flex-col items-center gap-3 px-5 py-4 text-center;
+  }
+
+  .lightbox-thumbs {
+    @apply flex max-w-full gap-2 overflow-x-auto p-1;
+
+    &[hidden] {
+      display: none;
+    }
+
+    button {
+      @apply h-12 w-18 shrink-0 overflow-hidden rounded opacity-50 transition-opacity hover:opacity-100;
+    }
+
+    button[aria-current] {
+      @apply opacity-100;
+      outline: 2px solid white;
+      outline-offset: 1px;
+    }
+
+    img {
+      @apply size-full object-cover object-top;
+    }
+  }
 }
 
-.animate.show {
-  @apply opacity-100 translate-y-0;
+.lightbox-open {
+  overflow: hidden;
+  /* The dialog can't cover the scrollbar gutter, so the canvas behind it matches. */
+  background: var(--lightbox);
 }
 
-html #back-to-top {
-  @apply opacity-0 pointer-events-none;
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
 }
 
-html.scrolled #back-to-top {
-  @apply opacity-100 pointer-events-auto;
-}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] {
+    animation: none;
+  }
 
-pre.astro-code {
-  background-color: #252525 !important;
+  .shot {
+    transition: none;
+  }
 }

@@ -3,121 +3,55 @@ import { getCollection } from "astro:content";
 import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ProjectEntry from "@components/ProjectEntry.astro";
-import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
+import WorkSummary from "@components/WorkSummary.astro";
+import { getProjects } from "@lib/projects";
 import { SITE, HOME, SOCIALS } from "@consts";
 
+const projects = (await getProjects()).slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
 const work = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf())
-  .slice(0,SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const projects = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
-
+  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
-    <h1 class="animate font-semibold text-black dark:text-white">
-      Hi, I'm Ram Gopal.
-    </h1>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <p class="animate not-prose font-sans font-semibold text-black dark:text-white">
-            Tech Lead, Applied AI &amp; Enterprise Search
-          </p>
-          <p class="animate">
-            I'm a hands-on Tech Lead at Carelon Global Solutions in Bengaluru, building enterprise search and internal AI agent platforms.
-          </p>
-          <p class="animate">
-            My work spans indexing pipelines, hybrid retrieval, and retrieval-augmented generation (RAG), alongside agent platforms that support day-to-day engineering. I use evaluations to guide technical decisions and mentor engineers in adopting AI development tools.
-          </p>
-        </article>
-      </section>
+    <section class="pt-12 sm:pt-20">
+      <h1 class="page-title">Hi, I'm Ram Gopal.</h1>
+      <p class="mt-2">Tech Lead, applied AI and enterprise search. Bengaluru, India.</p>
+      <div class="mt-7 space-y-4 text-ink">
+        <p>
+          I've been a software engineer since 2017. At Carelon Global Solutions I design and build enterprise search and an internal platform for AI agents, and I still write the code.
+        </p>
+        <p>
+          Most of my work sits between retrieval, language models and the backend systems that hold them together. I like to settle design questions with evaluations, and I spend part of my time helping other engineers work well with AI tools.
+        </p>
+        <p>
+          Outside work I build tools for myself, including <a href="/projects/anton" class="text-link">my own coding agent</a>.
+        </p>
+      </div>
+      <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2">
+        {SOCIALS.map(social => (
+          <li><a href={social.HREF} class="text-link" target="_blank" rel="noopener me">{social.NAME}</a></li>
+        ))}
+        <li><a href={`mailto:${SITE.EMAIL}`} class="text-link">Email</a></li>
+      </ul>
+    </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h2 class="font-semibold text-black dark:text-white">
-            Work experience
-          </h2>
-          <Link href="/work">
-            See all work
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-4">
-          {work.map(entry => (
-            <li>
-              <div class="text-sm text-neutral-600 dark:text-neutral-400">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <h3 class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </h3>
-              <div class="text-sm text-neutral-600 dark:text-neutral-400">
-                {entry.data.role}
-              </div>
-              <article>
-                <p>{entry.data.summary}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section aria-labelledby="work" class="mt-16">
+      <div class="section-head">
+        <h2 id="work" class="section-title">Work</h2>
+        <a href="/work" class="nav-link text-sm">more detail</a>
+      </div>
+      <ol class="mt-5 space-y-7">
+        {work.map(({ data }) => <li><WorkSummary {...data} heading="h3" /></li>)}
+      </ol>
+    </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap gap-y-2 items-center justify-between">
-          <h2 class="font-semibold text-black dark:text-white">
-            Recent projects
-          </h2>
-          <Link href="/projects">
-            See all projects
-          </Link>
-        </div>
-        <ul class="flex flex-col space-y-4">
-          {projects.map(project => (
-            <li>
-              <ProjectEntry
-                title={project.data.title}
-                date={project.data.date}
-                demoURL={project.data.demoURL}
-                repoURL={project.data.repoURL}
-              >
-                <p>{project.data.description}</p>
-              </ProjectEntry>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="animate space-y-4">
-        <h2 class="font-semibold text-black dark:text-white">
-          Let's connect
-        </h2>
-        <article>
-          <p>
-            For conversations about enterprise search, applied AI, or developer tooling,
-            connect with me on LinkedIn or send me an email.
-          </p>
-        </article>
-        <ul class="flex flex-wrap gap-2">
-          {SOCIALS.map(SOCIAL => (
-            <li class="flex gap-x-2 text-nowrap">
-              <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
-                {SOCIAL.NAME}
-              </Link>
-              {"/"}
-            </li>
-          ))}
-          <li class="min-w-0 break-all">
-            <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME}`}>
-              {SITE.EMAIL}
-            </Link>
-          </li>
-        </ul>
-      </section>
-    </div>
+    <section aria-labelledby="projects" class="mt-16">
+      <h2 id="projects" class="section-title">Projects</h2>
+      <p class="mt-2">Things I designed and built for my own use. Screenshots show sample data.</p>
+      <div class="mt-7 space-y-12">
+        {projects.map(project => <ProjectEntry project={project} heading="h3" />)}
+      </div>
+    </section>
   </Container>
 </PageLayout>

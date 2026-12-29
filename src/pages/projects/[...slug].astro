@@ -1,41 +1,42 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
+import { render } from "astro:content";
+import type { InferGetStaticPropsType } from "astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
-import BackToPrev from "@components/BackToPrev.astro";
-import ProjectEntry from "@components/ProjectEntry.astro";
+import ProjectLinks from "@components/ProjectLinks.astro";
+import ScreenshotStack from "@components/ScreenshotStack.astro";
+import { getProjects } from "@lib/projects";
 
 export async function getStaticPaths() {
-  const projects = (await getCollection("projects"))
-    .filter(post => !post.data.draft)
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  return projects.map((project) => ({
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
     params: { slug: project.id },
-    props: project,
+    props: { project, next: projects[(i + 1) % projects.length] },
   }));
 }
-type Props = CollectionEntry<"projects">;
 
-const project = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { project, next } = Astro.props;
+const { title, description, date, platform, stack } = project.data;
 const { Content } = await render(project);
+const started = date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 ---
 
-<PageLayout title={project.data.title} description={project.data.description}>
+<PageLayout title={title} description={description}>
   <Container>
-    <div class="animate">
-      <BackToPrev href="/projects">
-        Back to projects
-      </BackToPrev>
-    </div>
-    <div class="animate mt-10">
-      <ProjectEntry
-        title={project.data.title}
-        date={project.data.date}
-        demoURL={project.data.demoURL}
-        repoURL={project.data.repoURL}
-      >
-        <Content />
-      </ProjectEntry>
-    </div>
+    <article>
+      <div class="pt-12 sm:pt-16">
+        <h1 class="page-title">{title}</h1>
+        <p class="mt-4 text-ink">{description}</p>
+        <p class="meta mt-4">{[started, platform].filter(Boolean).join(" · ")}<br />{stack.join(" · ")}</p>
+        <div class="mt-4 flex gap-5"><ProjectLinks project={project} /></div>
+      </div>
+      <div class="mt-8">
+        <ScreenshotStack project={project} eager />
+      </div>
+      <div class="copy mt-12"><Content /></div>
+    </article>
+    <p class="mt-16">Next: <a href={`/projects/${next.id}`} class="text-link">{next.data.title}</a></p>
   </Container>
 </PageLayout>

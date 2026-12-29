@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { dateRange } from "@lib/utils";
+
+type Props = CollectionEntry<"work">["data"] & { heading?: "h2" | "h3" };
+
+const { role, company, summary, dateStart, dateEnd, heading: Heading = "h2" } = Astro.props;
+---
+
+<div class="flex flex-wrap items-baseline justify-between gap-x-6">
+  <Heading><span class="font-semibold text-ink">{role}</span>, {company}</Heading>
+  <p class="meta">{dateRange(dateStart, dateEnd)}</p>
+</div>
+<p class="mt-1.5">{summary}</p>
