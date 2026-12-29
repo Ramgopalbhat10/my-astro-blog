@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Screenshot from "@components/Screenshot.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const { title, stage, device, screenshots } = project.data;
+const phone = device === "phone";
+const [lead, ...rest] = screenshots;
+---
+
+{lead && (
+  <div class:list={["stage", `stage-${stage}`]} role="group" aria-label={`${title} screenshots`}>
+    {phone ? (
+      <div class="phones">
+        {screenshots.map(shot => (
+          <Screenshot {...shot} group={project.id} eager={eager} sizes="(min-width: 1024px) 200px, 45vw" />
+        ))}
+      </div>
+    ) : (
+      <>
+        <Screenshot {...lead} group={project.id} eager={eager} class="shot-lead" sizes="(min-width: 1152px) 1000px, 90vw" />
+        {rest.length > 0 && (
+          <div class="filmstrip">
+            {rest.map(shot => (
+              <Screenshot {...shot} group={project.id} sizes="(min-width: 1024px) 320px, 45vw" />
+            ))}
+          </div>
+        )}
+      </>
+    )}
+  </div>
+)}

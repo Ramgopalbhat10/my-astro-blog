@@ -6,7 +6,7 @@ import { dateRange } from "@lib/utils";
 import { WORK } from "@consts";
 
 const collection = (await getCollection("work"))
-  .sort((a, b) => new Date(b.data.dateStart).valueOf() - new Date(a.data.dateStart).valueOf());
+  .sort((a, b) => b.data.dateStart.valueOf() - a.data.dateStart.valueOf());
 
 const work = await Promise.all(
   collection.map(async (item) => {
@@ -14,69 +14,55 @@ const work = await Promise.all(
     return { ...item, Content };
   })
 );
+
+const toolkit = [
+  ["AI and search", "RAG, LLMs, embeddings, vector databases, evaluations"],
+  ["Agents and tools", "Devin, Skills, MCP, ACP, sandboxes"],
+  ["Languages", "Python, Java, JavaScript, TypeScript"],
+  ["Engineering", "Next.js, Node.js, Spring Boot, FastAPI, Express.js, MongoDB, Redis, Elasticsearch"],
+];
 ---
 
 <PageLayout title={WORK.TITLE} description={WORK.DESCRIPTION}>
   <Container>
-    <div class="space-y-10">
-      <div class="animate space-y-4">
-        <h1 class="font-semibold text-black dark:text-white">Work</h1>
-        <article>
-          <p>
-            I build enterprise search and applied AI systems end to end, from indexing
-            and retrieval to agent execution. My experience spans hands-on delivery,
-            evaluation-driven architecture decisions, and mentoring engineers.
-          </p>
-        </article>
-      </div>
-      <ul class="flex flex-col space-y-10">
-        { 
-          work.map(entry => (
-            <li class="animate">
-              <div class="text-sm text-neutral-600 dark:text-neutral-400">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <h2 class="font-semibold text-black dark:text-white">
-                {entry.data.company}
-              </h2>
-              <div class="text-sm text-neutral-600 dark:text-neutral-400">
-                {entry.data.role}
-              </div>
-              <article>
-                <p>{entry.data.summary}</p>
-                <entry.Content />
-              </article>
-            </li>
-          ))
-        }
-      </ul>
-      <section class="animate space-y-4" aria-labelledby="toolkit-heading">
-        <h2 id="toolkit-heading" class="font-semibold text-black dark:text-white">Technical toolkit</h2>
-        <dl class="space-y-4 text-neutral-700 dark:text-neutral-300">
-          <div>
-            <dt class="font-semibold text-black dark:text-white">AI &amp; search</dt>
-            <dd>RAG, LLMs, embeddings, vector databases, evaluations</dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-black dark:text-white">Agents &amp; tools</dt>
-            <dd>Devin, Skills, MCP, ACP, sandboxes</dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-black dark:text-white">Languages</dt>
-            <dd>Python, Java, JavaScript, TypeScript</dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-black dark:text-white">Engineering</dt>
-            <dd>Next.js, Node.js, Spring Boot, FastAPI, Express.js, MongoDB, Redis, Elasticsearch</dd>
-          </div>
-        </dl>
-      </section>
-      <section class="animate space-y-4" aria-labelledby="education-heading">
-        <h2 id="education-heading" class="font-semibold text-black dark:text-white">Education</h2>
-        <article>
-          <p>B.Tech in Computer Science, JNTUA College of Engineering, 2013–2017.</p>
-        </article>
-      </section>
+    <div class="intro pt-14 sm:pt-20">
+      <h1 class="display-sm">Work</h1>
+      <p class="mt-6 max-w-[60ch] text-xl leading-relaxed text-ink">
+        I've worked on backend systems since 2017 and on enterprise search and applied AI since 2021. I design the system, build it, measure it, and help the team around it move faster.
+      </p>
     </div>
+
+    <ol class="mt-16 border-t border-line">
+      {work.map(entry => (
+        <li class="grid gap-x-12 gap-y-6 border-b border-line py-12 md:grid-cols-[1fr_2.4fr]">
+          <div class="md:sticky md:top-24 md:self-start">
+            <h2 class="text-xl font-semibold text-ink">{entry.data.role}</h2>
+            <p class="mt-1">{entry.data.company}</p>
+            <p class="mt-1 text-sm tabular-nums">{dateRange(entry.data.dateStart, entry.data.dateEnd)}</p>
+          </div>
+          <div>
+            <p class="max-w-[56ch] text-xl leading-relaxed text-ink">{entry.data.summary}</p>
+            <div class="copy mt-6"><entry.Content /></div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section aria-labelledby="toolkit" class="mt-20 grid gap-x-12 gap-y-8 md:grid-cols-[1fr_2.4fr]">
+      <h2 id="toolkit" class="title-lg">Toolkit</h2>
+      <dl class="grid gap-8 sm:grid-cols-2">
+        {toolkit.map(([name, items]) => (
+          <div>
+            <dt class="font-semibold text-ink">{name}</dt>
+            <dd class="mt-1 leading-relaxed">{items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="education" class="mt-20 grid gap-x-12 gap-y-4 md:grid-cols-[1fr_2.4fr]">
+      <h2 id="education" class="title-lg">Education</h2>
+      <p><span class="font-semibold text-ink">B.Tech in Computer Science</span><br />JNTUA College of Engineering, 2013–2017</p>
+    </section>
   </Container>
 </PageLayout>

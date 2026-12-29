@@ -2,7 +2,6 @@ export type Site = {
   NAME: string;
   EMAIL: string;
   SITE: string;
-  NUM_WORKS_ON_HOMEPAGE: number;
   NUM_PROJECTS_ON_HOMEPAGE: number;
 };
 

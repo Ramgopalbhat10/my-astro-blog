@@ -1,27 +1,23 @@
 ---
 import Container from "@components/Container.astro";
-import Link from "@components/Link.astro";
 import { SITE } from "@consts";
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/projects", label: "Projects" },
+];
+const path = Astro.url.pathname;
 ---
 
-<header>
+<header class="site-header">
   <Container>
-    <div class="flex flex-wrap gap-y-2 justify-between">
-      <Link href="/" underline={false}>
-        <div class="font-semibold">
-          {SITE.NAME}
-        </div>
-      </Link>
-      <nav class="flex gap-1">
-        <Link href="/work">
-          work
-        </Link>
-        <span>
-          {`/`}
-        </span>
-        <Link href="/projects">
-          projects
-        </Link>
+    <div class="flex items-center justify-between gap-4 py-4">
+      <a href="/" class="font-semibold text-ink">{SITE.NAME}</a>
+      <nav aria-label="Main" class="flex items-center gap-5 sm:gap-7">
+        {links.map(({ href, label }) => (
+          <a href={href} class="nav-link" aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>
+        ))}
+        <a href={`mailto:${SITE.EMAIL}`} class="nav-link">Email</a>
       </nav>
     </div>
   </Container>

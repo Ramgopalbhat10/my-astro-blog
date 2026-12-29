@@ -24,13 +24,23 @@ const work = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects", generateId }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    order: z.number().default(99),
     draft: z.boolean().optional(),
     demoURL: z.string().optional(),
-    repoURL: z.string().optional()
+    repoURL: z.string().optional(),
+    platform: z.string().optional(),
+    stack: z.array(z.string()).default([]),
+    stage: z.enum(["indigo", "plum", "green", "rust"]).default("indigo"),
+    device: z.enum(["desktop", "phone"]).default("desktop"),
+    screenshots: z.array(z.object({
+      src: image(),
+      alt: z.string(),
+      caption: z.string(),
+    })).default([]),
   }),
 });
 

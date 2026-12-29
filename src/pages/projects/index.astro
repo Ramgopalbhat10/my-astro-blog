@@ -1,44 +1,21 @@
 ---
-import { getCollection, render } from "astro:content";
 import PageLayout from "@layouts/PageLayout.astro";
 import Container from "@components/Container.astro";
 import ProjectEntry from "@components/ProjectEntry.astro";
+import { getProjects } from "@lib/projects";
 import { PROJECTS } from "@consts";
 
-const collection = (await getCollection("projects"))
-  .filter(project => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-const projects = await Promise.all(
-  collection.map(async (item) => {
-    const { Content } = await render(item);
-    return { ...item, Content };
-  })
-);
+const projects = await getProjects();
 ---
 
 <PageLayout title={PROJECTS.TITLE} description={PROJECTS.DESCRIPTION}>
   <Container>
-    <div class="space-y-10">
-      <div class="animate font-semibold text-black dark:text-white">
-        Projects
-      </div>
-      <ul class="flex flex-col space-y-4">
-        {
-          projects.map(project => (
-            <li class="animate">
-              <ProjectEntry
-                title={project.data.title}
-                date={project.data.date}
-                demoURL={project.data.demoURL}
-                repoURL={project.data.repoURL}
-              >
-                <project.Content />
-              </ProjectEntry>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="intro pt-14 sm:pt-20">
+      <h1 class="display-sm">Projects</h1>
+      <p class="mt-6 max-w-[60ch] text-xl leading-relaxed text-ink">I build these to use every day, and to test ideas about agents, caching and interface design on real workloads. Screenshots show sample data.</p>
+    </div>
+    <div class="mt-20 space-y-24 sm:space-y-32">
+      {projects.map((project, i) => <ProjectEntry project={project} eager={i === 0} />)}
     </div>
   </Container>
 </PageLayout>

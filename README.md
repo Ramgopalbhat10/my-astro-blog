@@ -5,8 +5,8 @@ My portfolio at [mrgb.in](https://mrgb.in), focused on enterprise search, applie
 ## Content
 
 - `src/pages/index.astro`: profile, recent work summaries, projects, and contact links.
-- `src/content/work/`: career timeline. Each Markdown entry defines a company, role, summary, start date, and end date. The homepage displays the two latest summaries; `/work` displays the full entries.
-- `src/content/projects/`: personal projects. Set `draft: true` to keep an entry unpublished.
+- `src/content/work/`: career timeline. Each Markdown entry defines a company, role, summary, start date, and end date. The homepage lists every role; `/work` displays the full entries.
+- `src/content/projects/`: personal projects. Set `draft: true` to keep an entry unpublished. Screenshots are listed in frontmatter and stored in each project's `screenshots/` folder; use sample data only.
 - `src/consts.ts`: site metadata, contact details, and social links.
 
 The site has no blog or RSS feed. The sitemap is generated at build time.

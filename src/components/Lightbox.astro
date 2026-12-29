@@ -1,0 +1,27 @@
+<dialog id="lightbox" class="lightbox" aria-label="Screenshots">
+  <div class="lightbox-bar">
+    <p class="lightbox-count" data-count></p>
+    <div class="flex gap-1">
+      <button type="button" class="lightbox-button" data-zoom aria-pressed="false">Actual size</button>
+      <button type="button" class="lightbox-button" data-close>Close</button>
+    </div>
+  </div>
+  <div class="lightbox-view" data-view>
+    <img data-image alt="" />
+  </div>
+  <button type="button" class="lightbox-arrow left-3" data-step="-1" aria-label="Previous screenshot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+  </button>
+  <button type="button" class="lightbox-arrow right-3" data-step="1" aria-label="Next screenshot">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+  </button>
+  <div class="lightbox-foot">
+    <p data-caption aria-live="polite"></p>
+    <div class="lightbox-thumbs" data-thumbs></div>
+  </div>
+</dialog>
+
+<script>
+  import { setupLightbox } from "@lib/lightbox";
+  document.addEventListener("astro:page-load", setupLightbox);
+</script>

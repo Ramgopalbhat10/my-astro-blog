@@ -1,7 +1,7 @@
 ---
 company: "Accenture"
 role: "Associate Software Engineer"
-summary: "I developed backend services for a telecom e-commerce platform as it moved from a monolith to microservices."
+summary: "I built backend services for a telecom e-commerce platform as it moved from a monolith to microservices."
 dateStart: "2017-05-01"
 dateEnd: "2019-11-01"
 ---
