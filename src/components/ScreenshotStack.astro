@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getImage, Image } from "astro:assets";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  eager?: boolean;
+}
+
+const VISIBLE_LAYERS = 3;
+
+const { project, eager = false } = Astro.props;
+const { title, device, screenshots } = project.data;
+const phone = device === "phone";
+const label = `${screenshots.length} ${screenshots.length === 1 ? "screenshot" : "screenshots"}`;
+
+const shots = await Promise.all(screenshots.map(async ({ src, alt, caption }) => ({
+  src,
+  alt,
+  caption,
+  full: await getImage({ src, format: "webp", width: src.width, quality: 88 }),
+})));
+---
+
+{shots.length > 0 && (
+  <div class:list={["stack", { "stack-phone": phone }]}>
+    <div class="stack-pile">
+      {shots.map(({ src, alt, caption, full }, i) => (
+        <a
+          href={full.src}
+          class="shot"
+          style={`--layer: ${i}`}
+          hidden={i >= VISIBLE_LAYERS}
+          tabindex={i === 0 ? undefined : -1}
+          aria-hidden={i === 0 ? undefined : "true"}
+          aria-haspopup="dialog"
+          aria-label={i === 0 ? `View ${label} of ${title}` : undefined}
+          data-lightbox={project.id}
+          data-caption={caption}
+          data-width={src.width}
+          data-height={src.height}
+          data-astro-reload
+        >
+          <Image
+            src={src}
+            alt={alt}
+            widths={[160, 320, 640]}
+            sizes={phone ? "104px" : "240px"}
+            loading={eager && i < VISIBLE_LAYERS ? "eager" : "lazy"}
+          />
+        </a>
+      ))}
+    </div>
+    <p class="meta mt-3" aria-hidden="true">{label}</p>
+  </div>
+)}

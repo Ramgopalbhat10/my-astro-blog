@@ -102,6 +102,7 @@ export function setupLightbox() {
     }));
     thumbs.hidden = shots.length < 2;
     arrows.forEach(arrow => (arrow.hidden = shots.length < 2));
+    trigger.focus({ preventScroll: true });
     dialog!.showModal();
     document.documentElement.classList.add("lightbox-open");
     show(shots.indexOf(trigger));
@@ -133,7 +134,7 @@ export function setupLightbox() {
     trigger.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
-      open(trigger);
+      open(document.querySelector<HTMLAnchorElement>(`a[data-lightbox="${trigger.dataset.lightbox}"]`)!);
     });
   });
 
