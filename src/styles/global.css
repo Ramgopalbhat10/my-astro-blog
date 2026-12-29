@@ -24,6 +24,7 @@
   --line-color: oklch(0.88 0.008 165);
   --accent-color: oklch(0.45 0.1 160);
   --on-accent: oklch(0.99 0.002 165);
+  --lightbox: oklch(0.13 0.008 165);
   --stage-indigo: oklch(0.56 0.16 277);
   --stage-plum: oklch(0.5 0.13 330);
   --stage-green: oklch(0.52 0.1 160);
@@ -251,7 +252,7 @@
 
   .lightbox {
     @apply m-0 h-dvh max-h-none w-screen max-w-none grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] text-white;
-    background: oklch(0.13 0.008 165);
+    background: var(--lightbox);
 
     &[open] {
       @apply grid;
@@ -352,6 +353,8 @@
 
 .lightbox-open {
   overflow: hidden;
+  /* The dialog can't cover the scrollbar gutter, so the canvas behind it matches. */
+  background: var(--lightbox);
 }
 
 .intro > * {
