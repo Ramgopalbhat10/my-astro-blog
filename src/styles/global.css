@@ -154,17 +154,17 @@
   }
 
   .stack {
-    --shot-width: 13rem;
+    --shot-width: 7.5rem;
     --shot-ratio: 16 / 10;
-    --spread: 0.75rem;
+    --spread: 0.5rem;
     --tilt: 2.5deg;
     width: calc(var(--shot-width) + var(--spread) * 3);
   }
 
   .stack-phone {
-    --shot-width: 6.5rem;
+    --shot-width: 3.75rem;
     --shot-ratio: 9 / 16;
-    --spread: 2rem;
+    --spread: 1.125rem;
     --tilt: 4deg;
   }
 
@@ -172,7 +172,7 @@
     @apply relative;
     width: var(--shot-width);
     aspect-ratio: var(--shot-ratio);
-    margin-top: 1.25rem;
+    margin-top: 0.75rem;
 
     &:hover,
     &:focus-within {
@@ -181,13 +181,13 @@
   }
 
   .shot {
-    @apply absolute inset-0 overflow-hidden rounded-md border;
+    @apply absolute inset-0 overflow-hidden rounded border;
     z-index: calc(3 - var(--layer));
     border-color: var(--shot-edge);
     cursor: zoom-in;
     transform-origin: bottom left;
     transform:
-      translate(calc(var(--layer) * var(--spread) * var(--fan, 1)), calc(var(--layer) * -0.375rem))
+      translate(calc(var(--layer) * var(--spread) * var(--fan, 1)), calc(var(--layer) * -0.25rem))
       rotate(calc(var(--layer) * var(--tilt) * var(--fan, 1)));
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 

@@ -45,12 +45,12 @@ const shots = await Promise.all(screenshots.map(async ({ src, alt, caption }) =>
             src={src}
             alt={alt}
             widths={[160, 320, 640]}
-            sizes={phone ? "104px" : "240px"}
+            sizes={phone ? "60px" : "120px"}
             loading={eager && i < VISIBLE_LAYERS ? "eager" : "lazy"}
           />
         </a>
       ))}
     </div>
-    <p class="meta mt-3" aria-hidden="true">{label}</p>
+    <p class="meta mt-2 whitespace-nowrap" aria-hidden="true">{label}</p>
   </div>
 )}
