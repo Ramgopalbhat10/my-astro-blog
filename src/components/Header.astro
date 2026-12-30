@@ -12,7 +12,7 @@ const path = Astro.url.pathname;
 <header>
   <Container>
     <div class="flex items-center justify-between gap-4 py-5">
-      <a href="/" class="font-semibold text-ink hover:text-accent">{SITE.NAME}</a>
+      <a href="/" class="font-semibold text-ink">{SITE.NAME}</a>
       <nav aria-label="Main" class="flex items-center gap-5">
         {links.map(({ href, label }) => (
           <a href={href} class="nav-link" aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>

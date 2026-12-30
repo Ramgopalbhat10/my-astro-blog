@@ -18,23 +18,20 @@
 
 :root {
   color-scheme: light;
-  --page: oklch(0.99 0.002 165);
-  --ink-color: oklch(0.22 0.018 165);
-  --body-color: oklch(0.43 0.015 165);
-  --line-color: oklch(0.88 0.008 165);
-  --accent-color: oklch(0.45 0.1 160);
-  --on-accent: oklch(0.99 0.002 165);
-  --shot-edge: oklch(0.45 0.01 165);
+  --page: var(--color-neutral-100);
+  --ink-color: #000;
+  --body-color: var(--color-neutral-600);
+  --line-color: rgb(0 0 0 / 0.15);
+  --shot-edge: var(--color-neutral-500);
 }
 
 :root.dark {
   color-scheme: dark;
-  --page: oklch(0.17 0.008 165);
-  --ink-color: oklch(0.96 0.004 165);
-  --body-color: oklch(0.76 0.01 165);
-  --line-color: oklch(0.31 0.01 165);
-  --accent-color: oklch(0.8 0.13 160);
-  --on-accent: oklch(0.2 0.03 160);
+  --page: var(--color-neutral-900);
+  --ink-color: #fff;
+  --body-color: rgb(255 255 255 / 0.75);
+  --line-color: rgb(255 255 255 / 0.2);
+  --shot-edge: var(--color-neutral-600);
 }
 
 @theme inline {
@@ -42,7 +39,6 @@
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   --color-ink: var(--ink-color);
   --color-line: var(--line-color);
-  --color-accent: var(--accent-color);
 }
 
 @layer base {
@@ -73,7 +69,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-color);
+    outline: 2px solid var(--ink-color);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -82,8 +78,8 @@
 @layer components {
   .skip-link {
     @apply fixed top-2 left-2 z-20 -translate-y-20 px-4 py-2;
-    background: var(--accent-color);
-    color: var(--on-accent);
+    background: var(--ink-color);
+    color: var(--page);
 
     &:focus {
       @apply translate-y-0;
@@ -117,7 +113,7 @@
   }
 
   .text-link {
-    @apply text-accent underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-2;
+    @apply text-ink underline decoration-black/30 underline-offset-2 transition-colors duration-200 hover:decoration-black dark:decoration-white/40 dark:hover:decoration-white;
   }
 
   .theme-button {
@@ -144,7 +140,7 @@
     }
 
     li::marker {
-      color: var(--accent-color);
+      color: var(--body-color);
     }
 
     strong {
@@ -201,7 +197,7 @@
 
   .lightbox {
     @apply m-0 h-dvh max-h-none w-screen max-w-none grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden text-white;
-    background: oklch(0.13 0.008 165 / 0.75);
+    background: rgb(10 10 10 / 0.75);
     backdrop-filter: blur(14px);
 
     &[open] {
@@ -254,15 +250,15 @@
   }
 
   .lightbox-foot {
-    @apply pointer-events-none z-1 flex flex-col items-center gap-3 px-5 py-4 text-center text-sm;
+    @apply pointer-events-none z-1 flex flex-col items-center gap-2 px-5 py-3 text-center text-xs;
   }
 
   .lightbox-toolbar {
-    @apply pointer-events-auto flex items-center gap-1 rounded-xl border border-white/15 p-1.5;
-    background: oklch(0.2 0.008 165);
+    @apply pointer-events-auto flex items-center gap-0.5 rounded-lg border border-white/15 p-0.5;
+    background: var(--color-neutral-900);
 
     button {
-      @apply grid size-9 place-items-center rounded-lg transition-colors hover:bg-white/15 disabled:opacity-40;
+      @apply grid size-7 place-items-center rounded-md pointer-coarse:size-8 transition-colors hover:bg-white/15 disabled:opacity-40;
 
       &[aria-pressed="true"] {
         @apply bg-white/20;
@@ -270,17 +266,17 @@
     }
 
     svg {
-      @apply size-5 fill-none stroke-current;
+      @apply size-4 fill-none stroke-current;
       stroke-width: 1.75;
     }
   }
 
   .lightbox-count {
-    @apply min-w-12 tabular-nums;
+    @apply min-w-9 tabular-nums;
   }
 
   .lightbox-divider {
-    @apply mx-1 h-5 w-px bg-white/20;
+    @apply mx-0.5 h-4 w-px bg-white/20;
   }
 }
 
